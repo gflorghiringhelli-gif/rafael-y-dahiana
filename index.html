@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+   <title>Rafael & Dahiana · Nuestra Boda</title>
+
+   <!-- FUENTES UNIFORMES -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   <!-- TOAST -->
+   <div id="toast" class="toast">¡Alias copiado al portapapeles!</div>
+
+   <!-- MÚSICA -->
+   <audio id="musicaInvitacion" preload="auto" loop>
+      <source src="img/musica.mp3" type="audio/mpeg">
+   </audio>
+
+   <div id="music-toggle" class="music-btn" onclick="toggleMusic()" aria-label="Control de música">
+       <i class="fa-solid fa-music"></i>
+   </div>
+
+   <!-- SOBRE INICIAL -->
+   <div id="contenedor-principal" onclick="activarInvitacion()">
+       <video id="videoSobre" playsinline muted preload="auto">
+           <source src="img/1.mp4" type="video/mp4">
+       </video>
+       <img src="img/sobre.png" alt="Sobre de invitación" id="imgSobreEstetica">
+       <div id="capa-boton">
+           <button type="button" class="boton-rosa-solido" id="btn-toca-abrir" onclick="event.stopPropagation(); activarInvitacion();">
+               Tocá el sobre para abrir
+           </button>
+       </div>
+   </div>
+
+   <!-- CONTENEDOR MÓVIL -->
+   <div class="mobile-wrapper">
+       <div id="seccion-final" class="oculto">
+
+           <!-- PORTADA CON MARCO TIPO ARCO -->
+           <section class="portada-arco-section reveal">
+               <div class="marco-arco-boda">
+                   <img src="img/portada.png" alt="Rafael y Dahiana" class="arco-foto">
+                   <div class="arco-texto-overlay">
+                       <h1 class="arco-nombres">Rafael & Dahiana</h1>
+                       <div class="arco-linea"></div>
+                       <span class="arco-subtitulo">NUESTRA BODA</span>
+                   </div>
+               </div>
+               <p class="cita-bajo-arco">«Todo lo hizo hermoso en su tiempo». Eclesiastés 3:11</p>
+               <div class="scroll-indicator-wrap">
+                   <span class="desliza-tag">Deslizá</span>
+                   <div class="arrow-down"></div>
+               </div>
+           </section>
+
+           <!-- CONTENIDO PRINCIPAL -->
+           <div class="bloque-fondo-boda">
+
+               <!-- MENSAJE Y PADRES -->
+               <section class="section-pad reveal">
+                   <div class="card-boda">
+                       <h2 class="title-boda">Nos Casamos</h2>
+                       <p class="text-body">
+                           Con inmensa alegría y gratitud a Dios, tenemos el honor de invitarte a celebrar nuestra boda. Será un privilegio compartir este día tan especial rodeados de las personas que amamos.
+                       </p>
+                       <p class="text-versiculo mt-15">
+                           «Y sobre todas estas cosas vestíos de amor, que es el vínculo perfecto».<br>
+                           <span>Colosenses 3:14</span>
+                       </p>
+
+                       <div class="padres-grid mt-25">
+                           <div class="padres-col">
+                               <span class="padres-label">Padres del novio</span>
+                               <p>Federico Rodas Petrovich</p>
+                               <p>Nelida del Carmen Servin</p>
+                           </div>
+                           <div class="padres-col">
+                               <span class="padres-label">Madre de la novia</span>
+                               <p>Gloria Concepción Guerrero Almada</p>
+                           </div>
+                       </div>
+                   </div>
+               </section>
+
+               <!-- SAVE THE DATE: 3 CÍRCULOS PARA LIMPIAR CON EL DEDO + COUNTDOWN DESLIZABLE -->
+               <section class="section-pad reveal">
+                   <div class="card-boda">
+                       <h2 class="title-boda">Save the Date</h2>
+                       <p class="instruction">Limpiá cada círculo con el dedo para descubrir la fecha</p>
+
+                       <div class="scratch-circles-grid">
+                           <div class="scratch-circle-wrap">
+                               <canvas class="scratch-canvas" data-value="06" width="144" height="144"></canvas>
+                               <span class="scratch-value">06</span>
+                               <small class="scratch-caption">Día</small>
+                           </div>
+                           <div class="scratch-circle-wrap">
+                               <canvas class="scratch-canvas" data-value="FEB" width="144" height="144"></canvas>
+                               <span class="scratch-value">FEB</span>
+                               <small class="scratch-caption">Mes</small>
+                           </div>
+                           <div class="scratch-circle-wrap">
+                               <canvas class="scratch-canvas" data-value="2027" width="144" height="144"></canvas>
+                               <span class="scratch-value">2027</span>
+                               <small class="scratch-caption">Año</small>
+                           </div>
+                       </div>
+
+                       <div id="countdown-deslizable" class="countdown-slide-panel">
+                           <p class="fecha-revelada">Sábado 6 de febrero de 2027</p>
+                           <h3 class="subtitle-boda mt-10">Faltan...</h3>
+                           <div class="countdown-grid">
+                               <div class="timer-box"><span id="days">00</span><small>Días</small></div>
+                               <div class="timer-box"><span id="hours">00</span><small>Horas</small></div>
+                               <div class="timer-box"><span id="minutes">00</span><small>Minutos</small></div>
+                               <div class="timer-box"><span id="seconds">00</span><small>Segundos</small></div>
+                           </div>
+                       </div>
+                   </div>
+               </section>
+
+               <!-- UBICACIONES -->
+               <section class="section-pad reveal">
+                   <div class="card-boda">
+                       <h2 class="title-boda">Ubicaciones</h2>
+
+                       <div class="ubicacion-bloque">
+                           <div class="icon-circle-box"><i class="fa-solid fa-church"></i></div>
+                           <h3 class="location-title">Ceremonia Religiosa</h3>
+                           <p class="date-highlight">06/02/2027 · 18:00 hs</p>
+                           <p class="address">Capilla Jesús de la Divina Misericordia</p>
+                           <a href="https://maps.app.goo.gl/zLHywbQG29t8tKcT9?g_st=awb" target="_blank" class="btn-azul-solido">
+                               <i class="fa-solid fa-location-dot"></i> Ver Ubicación Iglesia
+                           </a>
+                       </div>
+
+                       <div class="ubicacion-bloque mt-25 divider-top">
+                           <div class="icon-circle-box"><i class="fa-solid fa-champagne-glasses"></i></div>
+                           <h3 class="location-title">Ceremonia Civil y Recepción</h3>
+                           <p class="date-highlight">Civil 19:30 hs · Recepción 20:00 hs · 06/02/2027</p>
+                           <p class="address">Quinta Rufina</p>
+                           <a href="https://maps.app.goo.gl/z3qYPaWHUmWpnQUd6?g_st=awb" target="_blank" class="btn-rosa-solido mt-10">
+                               <i class="fa-solid fa-location-dot"></i> Ver Ubicación Quinta
+                           </a>
+                       </div>
+                   </div>
+               </section>
+
+               <!-- DRESS CODE -->
+               <section class="section-pad reveal">
+                   <div class="card-boda dress-card-elegante">
+                       <h2 class="title-boda">Dress Code</h2>
+                       <p class="highlight-text">ELEGANTE</p>
+
+                       <div class="dress-filas mt-20">
+                           <div class="dress-fila">
+                               <span class="dress-rol">Mujeres</span>
+                               <p>Vestidos elegantes y largos. Evitar la gama de colores blanco, rosa y beige.</p>
+                           </div>
+                           <div class="dress-fila">
+                               <span class="dress-rol">Hombres</span>
+                               <p>Vestimenta formal. Evitar la gama de colores azul y gris.</p>
+                           </div>
+                       </div>
+                   </div>
+               </section>
+
+               <!-- GALERÍA CARRUSEL DESLIZABLE -->
+               <section class="section-pad reveal">
+                   <div class="card-boda">
+                       <h2 class="title-boda">Nuestros Momentos</h2>
+                       <p class="text-body" style="margin-bottom: 14px;">
+                           Deslizá para recorrer nuestras fotos.
+                       </p>
+
+                       <div class="carrusel-container">
+                           <div class="carrusel-track" id="carruselTrack">
+                               <div class="carrusel-slide"><img src="img/foto1.png" alt="Foto 1" class="foto-centrada-baja" onclick="abrirLightbox(this.src)"></div>
+                               <div class="carrusel-slide"><img src="img/foto2.png" alt="Foto 2" class="foto-centrada-baja" onclick="abrirLightbox(this.src)"></div>
+                               <div class="carrusel-slide"><img src="img/foto3.png" alt="Foto 3" onclick="abrirLightbox(this.src)"></div>
+                               <div class="carrusel-slide"><img src="img/foto4.png" alt="Foto 4" onclick="abrirLightbox(this.src)"></div>
+                               <div class="carrusel-slide"><img src="img/foto5.png" alt="Foto 5" class="foto-centrada-baja" onclick="abrirLightbox(this.src)"></div>
+                               <div class="carrusel-slide"><img src="img/foto6.png" alt="Foto 6" onclick="abrirLightbox(this.src)"></div>
+                               <div class="carrusel-slide"><img src="img/foto7.png" alt="Foto 7" class="foto-centrada-baja" onclick="abrirLightbox(this.src)"></div>
+                               <div class="carrusel-slide"><img src="img/foto8.png" alt="Foto 8" onclick="abrirLightbox(this.src)"></div>
+                           </div>
+                           <div class="carrusel-controles">
+                               <button type="button" class="carrusel-btn" onclick="moverCarrusel(-1)" aria-label="Anterior">
+                                   <i class="fa-solid fa-chevron-left"></i>
+                               </button>
+                               <div class="carrusel-dots" id="carruselDots"></div>
+                               <button type="button" class="carrusel-btn" onclick="moverCarrusel(1)" aria-label="Siguiente">
+                                   <i class="fa-solid fa-chevron-right"></i>
+                               </button>
+                           </div>
+                       </div>
+                   </div>
+               </section>
+
+               <!-- SUGERENCIA DE REGALO -->
+               <section class="section-pad reveal">
+                   <div class="card-boda">
+                       <h2 class="title-boda">Sugerencia de Regalo</h2>
+                       <p class="text-body">
+                           Tu presencia es nuestro mayor regalo. Si deseás obsequiarnos algo especial, podés hacerlo por transferencia:
+                       </p>
+                       <div class="datos-bancarios mt-15">
+                           <p><strong>Banco Itaú</strong></p>
+                           <p>Titular: Dahiana Cristina Guerrero</p>
+                           <p>Alias: <span id="aliasTexto">4658358</span></p>
+                       </div>
+                       <button type="button" onclick="copiarAlias()" class="btn-rosa-solido mt-15 full-btn">
+                           <i class="fa-regular fa-copy"></i> Copiar Alias
+                       </button>
+                   </div>
+               </section>
+
+               <!-- CONFIRMACIÓN DE ASISTENCIA -->
+               <section class="section-pad reveal">
+                   <div class="card-boda rsvp-card-azul">
+                       <h2 class="title-boda" style="color: #fff;">Confirmación de Asistencia</h2>
+                       <p class="text-body" style="color: #fff;">
+                           Por favor confirmá tu asistencia hasta el
+                       </p>
+                       <p class="rsvp-fecha-destacada">15 / 01 / 2027</p>
+                       <div class="mt-20">
+                           <a href="https://wa.me/595994921524?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Rafael%20%26%20Dahiana%20el%2006/02/2027." class="btn-rosa-solido" target="_blank">
+                               <i class="fa-brands fa-whatsapp"></i> Confirmar por WhatsApp
+                           </a>
+                       </div>
+                   </div>
+               </section>
+
+               <!-- CIERRE -->
+               <section class="section-pad reveal" style="padding-bottom: 45px;">
+                   <div class="card-boda" style="padding: 38px 20px;">
+                       <p class="cierre-kicker">Con todo nuestro cariño</p>
+                       <h2 class="boda-script-cierre">Rafael & Dahiana</h2>
+                   </div>
+               </section>
+
+               <footer>GHISA DIGITAL · Tel: 0981 228 720</footer>
+
+           </div>
+       </div>
+   </div>
+
+   <!-- LIGHTBOX -->
+   <div id="lightboxModal" class="lightbox-modal" onclick="cerrarLightbox()">
+       <img id="lightboxImg" src="" alt="Foto ampliada">
+   </div>
+
+   <script src="script.js"></script>
+</body>
+</html>
